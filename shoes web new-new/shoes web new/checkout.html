@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 🔐 Login check script goes here -->
+  <script>
+    if (!sessionStorage.getItem('loggedIn')) {
+      alert("You must be logged in to access checkout.");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <div class="checkout-container">
+    <h2>Checkout</h2>
+    <form id="checkoutForm">
+      <input type="text" id="name" placeholder="Name and Surname" required />
+      <input type="text" id="phone" placeholder="Phone Number" required />
+      <input type="text" id="address" placeholder="Address" required />
+      <input type="text" id="cardNumber" placeholder="Card Number" required />
+      <input type="text" id="expMonth" placeholder="MM" required />
+      <input type="text" id="expYear" placeholder="YYYY" required />
+      <input type="text" id="cvv" placeholder="CVV" required />
+      <button type="submit">Checkout!</button>
+      <p id="checkoutMessage"></p>
+    </form>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
